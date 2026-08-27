@@ -168,10 +168,8 @@ h1 {
 /* ---------- CREDENTIALS ---------- */
 
 .credentials {
-  margin:
-    0
-    0
-    clamp(18px, 2.8vh, 30px);
+  margin: 0;
+  margin-bottom: 64px;
 
   font-size: clamp(16px, 2.4vh, 25px);
   letter-spacing: .045em;
