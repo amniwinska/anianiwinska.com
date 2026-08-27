@@ -1,0 +1,145 @@
+:root {
+  --paper: #f7f3ee;
+  --ink: #132d4f;
+  --gold: #b98254;
+  --muted-gold: rgba(185,130,84,.55);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(560px, 1.02fr) minmax(520px, .98fr);
+  overflow: hidden;
+}
+
+.content-panel {
+  position: relative;
+  padding: clamp(28px, 3vw, 54px) clamp(42px, 5.6vw, 92px) 42px;
+  background: var(--paper);
+}
+
+.brand {
+  min-height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.brand-gem { width: 52px; position: absolute; left: 28px; top: 27px; transform: rotate(-13deg); }
+.brand-title { margin: 0; font-size: clamp(17px, 1.5vw, 25px); letter-spacing: .16em; font-weight: 600; }
+.brand-subtitle { margin: 2px 0 0; color: var(--gold); font-size: clamp(17px, 1.35vw, 23px); font-style: italic; letter-spacing: .08em; }
+
+.ornament, .name-rule {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+}
+.ornament { margin: 16px 0 20px; }
+.ornament span, .name-rule span { height: 1px; background: var(--muted-gold); flex: 1; }
+.ornament b, .name-rule b { font-size: 13px; font-weight: 400; }
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(74px, 8.2vw, 128px);
+  line-height: .83;
+  letter-spacing: .015em;
+}
+.name-rule { width: 62%; margin: 25px 0 22px; }
+.credentials { margin: 0 0 26px; font-size: clamp(20px, 1.8vw, 29px); letter-spacing: .045em; }
+.credentials i { font-style: normal; padding: 0 .35em; }
+
+.copy { max-width: 780px; font-size: clamp(18px, 1.22vw, 23px); line-height: 1.36; }
+.copy p { margin: 0 0 19px; }
+.copy .lead { font-size: clamp(21px, 1.5vw, 27px); line-height: 1.35; letter-spacing: .025em; }
+.copy .quote { color: var(--gold); font-size: clamp(21px, 1.45vw, 26px); font-style: italic; line-height: 1.35; margin-top: 24px; }
+
+.socials {
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  width: min(100%, 680px);
+}
+.socials a {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 18px;
+  padding: 0 22px;
+  border-left: 1px solid var(--muted-gold);
+}
+.socials a:first-child { border-left: 0; padding-left: 0; }
+.socials img { width: 29px; height: 29px; }
+.socials a:hover span { color: var(--gold); }
+
+.corner-gem { width: 63px; position: absolute; left: 95px; bottom: 28px; transform: rotate(17deg); opacity: .95; }
+
+.photo-panel {
+  position: relative;
+  min-height: 100vh;
+  background: #d5d4cf;
+  overflow: hidden;
+}
+.photo-panel > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.menu-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  padding: 7px 3px;
+  cursor: pointer;
+}
+.menu-button span { display: block; height: 1px; background: var(--gold); margin: 6px 0; }
+
+@media (max-width: 1050px) {
+  .page-shell { grid-template-columns: 1fr; overflow: visible; }
+  .content-panel { order: 2; padding: 42px 34px 52px; }
+  .photo-panel { order: 1; min-height: 68vh; height: 68vh; }
+  .photo-panel > img { object-position: 50% 37%; }
+  .brand { justify-content: flex-start; text-align: left; padding-left: 62px; }
+  .brand-gem { left: 31px; top: 34px; width: 44px; }
+  h1 { font-size: clamp(70px, 18vw, 112px); }
+  .name-rule { width: 72%; }
+  .socials { margin-top: 28px; }
+  .corner-gem { display: none; }
+}
+
+@media (max-width: 620px) {
+  .photo-panel { min-height: 58vh; height: 58vh; }
+  .content-panel { padding: 30px 22px 38px; }
+  .brand { min-height: 48px; padding-left: 50px; gap: 10px; }
+  .brand-gem { left: 19px; top: 29px; width: 38px; }
+  .brand-title { font-size: 14px; }
+  .brand-subtitle { font-size: 15px; }
+  .ornament { margin-top: 13px; }
+  h1 { font-size: clamp(62px, 20vw, 92px); }
+  .credentials { font-size: 18px; line-height: 1.5; }
+  .copy { font-size: 18px; }
+  .copy .lead, .copy .quote { font-size: 20px; }
+  .copy br { display: none; }
+  .socials { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .socials a { border-left: 0; padding: 0; }
+}
