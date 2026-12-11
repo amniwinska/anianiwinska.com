@@ -591,11 +591,26 @@ h1 {
     gap: 12px;
   }
 
-  .socials a {
-    border-left: 0;
+.socials a {
+  display: grid;
+  grid-template-columns: 29px 1fr;
+  column-gap: 13px;
+  align-items: center;
+  border-left: 0;
+  padding: 0;
+}
 
-    padding: 0;
-  }
+.socials img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.socials a:last-child img {
+  width: 22px;
+  height: 22px;
+}
 }
 
 .language-switcher {
@@ -645,12 +660,5 @@ h1 {
   .language-link {
     width: 28px;
     height: 19px;
-  }
-}
-@media (max-width: 620px) {
-  .socials a:last-child img {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
   }
 }
